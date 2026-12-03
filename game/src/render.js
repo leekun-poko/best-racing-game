@@ -252,6 +252,43 @@ function paintGround(g, track) {
     g.beginPath(); line.forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y))); g.stroke();
   }
 
+  // Basalt boulders scattered over the ash field. They are painted before
+  // the road, so the road and kerbs always win any overlap and no rock can
+  // ever sit on the racing surface.
+  for (let i = 0; i < 30; i += 1) {
+    const x = rnd() * W;
+    const y = rnd() * H;
+    const r = 5 + rnd() * 13;
+    const n = 6;
+    g.beginPath();
+    for (let k = 0; k < n; k += 1) {
+      const a = (k / n) * Math.PI * 2;
+      const rr = r * (0.7 + rnd() * 0.5);
+      const px = x + Math.cos(a) * rr;
+      const py = y + Math.sin(a) * rr * 0.78;
+      if (k) g.lineTo(px, py); else g.moveTo(px, py);
+    }
+    g.closePath();
+    g.fillStyle = '#2c2620';
+    g.fill();
+    g.strokeStyle = 'rgba(0,0,0,0.45)';
+    g.lineWidth = 1.2;
+    g.stroke();
+    // Lit top edge, so each boulder reads as a solid lump, not a stain.
+    g.beginPath();
+    g.moveTo(x - r * 0.55, y - r * 0.18);
+    g.lineTo(x - r * 0.1, y - r * 0.52);
+    g.lineTo(x + r * 0.5, y - r * 0.3);
+    g.strokeStyle = 'rgba(255,225,180,0.28)';
+    g.lineWidth = 1.6;
+    g.stroke();
+    if (rnd() > 0.62) {
+      // A few boulders still hold a little heat.
+      g.fillStyle = 'rgba(255,110,40,0.75)';
+      g.beginPath(); g.arc(x + r * 0.2, y + r * 0.1, 1.8, 0, Math.PI * 2); g.fill();
+    }
+  }
+
   // The road: border, kerbs, asphalt, in that order, as one stroked spline.
   const path = () => {
     g.beginPath();
