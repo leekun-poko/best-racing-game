@@ -129,6 +129,24 @@ export function createRenderer(canvas, track) {
     ctx.closePath();
     ctx.fill();
     ctx.stroke();
+    // Paint shading: a lit spine down the nose and a shaded tail, so the body
+    // reads as a rounded solid instead of a flat cutout.
+    ctx.fillStyle = 'rgba(255,255,255,0.20)';
+    ctx.beginPath();
+    ctx.moveTo(18, 0);
+    ctx.lineTo(9, -5.4);
+    ctx.lineTo(-8, -6.2);
+    ctx.lineTo(-8, 0);
+    ctx.closePath();
+    ctx.fill();
+    ctx.fillStyle = 'rgba(0,0,0,0.16)';
+    ctx.beginPath();
+    ctx.moveTo(-8, 0);
+    ctx.lineTo(-8, 6.2);
+    ctx.lineTo(-15.6, 5.4);
+    ctx.lineTo(-16.8, 0);
+    ctx.closePath();
+    ctx.fill();
 
     if (e.style === 'wing') {
       ctx.fillStyle = e.accent;
